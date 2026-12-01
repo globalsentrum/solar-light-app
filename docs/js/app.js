@@ -649,7 +649,9 @@
       btns += '<button class="btn small ghost" data-act="chooseReport" data-pole="' + esc(p.PoleID) + '" data-type="' + esc(t.TypeID) + '">★ Laporan</button>';
     }
     var repNote = rs.state === 'ok' ? (rs.how === 'admin' ? '★ pilihan admin' : '★ automatik') : rs.state === 'choose' ? '⚠️ perlu pilih' : '';
-    return '<div class="' + cls + '">' +
+    // as in v2: tapping an EMPTY tile (its name / icon) opens the camera / gallery choice
+    var tapAttrs = canPhoto && !inType.length ? ' data-act="addPhoto" data-pole="' + esc(p.PoleID) + '" data-type="' + esc(t.TypeID) + '"' : '';
+    return '<div class="' + cls + '"' + tapAttrs + '>' +
       '<div class="tile-head"><span class="tile-icon">' + icon + '</span><div class="tile-title"><b class="tile-name">' + esc(t.Name) + '</b>' +
       '<div class="tile-sub"><span class="count-pill">' + visible.length + ' 📷 (min ' + t.MinPhotos + ')</span>' +
       (t.NeedsMeasurement ? ' <span class="muted small">· ukuran (m)</span>' : '') +

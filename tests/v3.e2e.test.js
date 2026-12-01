@@ -568,3 +568,39 @@ test('photo quality setting: admin edits in Settings (range enforced); new photo
   }
   await s.close();
 });
+
+test('tapping an EMPTY photo tile (name / icon, not only the button) opens Kamera / Galeri — from the "Hari ini" plan, as Team', async () => {
+  const s = await setup('team@example.com');
+  const { page, base, api, up } = s;
+  api('admin@example.com', 'addPlans', { poleIds: ['SSL034', 'SSL080'], date: L.klDate(Date.now(), 0), activityId: 'A' });
+  up('SSL034', 'B1'); // one tile with a photo
+  await page.goto(base + '/#/jadual');
+  await page.click('[data-act=jtab][data-val=hari]');
+  await page.click('a[href="#/tiang/SSL034"]');
+  await page.waitForSelector('.act');
+  for (const typeId of ['A1', 'B2', 'B3', 'B4', 'C1', 'C2', 'C3']) {
+    await page.click(`.tile:has(button[data-type="${typeId}"]) .tile-name`);
+    await page.waitForSelector('#sheet:not([hidden]) [data-act=pick][data-mode=camera]');
+    assert.equal(await page.getAttribute('#sheet [data-act=pick][data-mode=camera]', 'data-type'), typeId);
+    await page.click('#sheet [data-act=closeSheet] >> nth=-1');
+    await page.click(`.tile:has(button[data-type="${typeId}"]) .tile-icon`);
+    await page.waitForSelector('#sheet:not([hidden]) [data-act=pick]');
+    await page.click('#sheet [data-act=closeSheet] >> nth=-1');
+  }
+  // the camera really opens from a tile tap
+  const chooser = page.waitForEvent('filechooser');
+  await page.click('.tile:has(button[data-type="A1"]) .tile-name');
+  await page.click('text=📷 Kamera');
+  (await chooser).setFiles(path.join(FIX, 'camera_noexif.jpg'));
+  await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Gambar disimpan'));
+  // a tile that already has photos: tapping a thumbnail opens the photo (not the camera); "+ Tambah" adds
+  await page.click('.tile:has(button[data-type="B1"]) [data-act=viewPhoto]');
+  await page.waitForSelector('#sheet .viewer');
+  await page.click('#sheet .viewer [data-act=closeSheet]');
+  // Tunggu kelulusan pole in today's plan: no camera (by design), explanation shown
+  await page.goto(base + '/#/tiang/SSL080');
+  await page.waitForSelector('.act');
+  assert.equal(await page.locator('[data-act=addPhoto]').count(), 0);
+  assert.match(await page.textContent('#view'), /Gambar dan status Siap dibuka selepas admin menukar kategori kepada Perlu pasang/);
+  await s.close();
+});
