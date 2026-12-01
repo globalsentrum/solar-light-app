@@ -216,7 +216,8 @@ test('upload: photo types, measurement required + validated for B2-B4, idempoten
   assert.equal(rt.state.folders[f.parent].name, 'SSL040');
   assert.equal(f.name, 'SSL040_TrialPit_Lebar_2027-01-04_0915.jpg', 'v3 file name');
   // category rules unchanged
-  assert.equal(upload(TEAM, 'SSL078', 'A1').code, 'FORBIDDEN', 'Tunggu kelulusan');
+  assert.equal(upload(TEAM, 'SSL078', 'A1').ok, true, 'Tunggu kelulusan: photos allowed (all activities)');
+  assert.equal(call(TEAM, 'setDone', { poleId: 'SSL078', done: true }).code, 'FORBIDDEN', 'Tunggu kelulusan: no Siap');
   assert.equal(upload(TEAM, 'SSL001', 'A1').ok, true, 'Sudah dipasang: optional photos');
   assert.equal(call(TEAM, 'setDone', { poleId: 'SSL001', done: true }).code, 'FORBIDDEN');
   assert.equal(call(TEAM, 'addNote', { noteId: 'n-pend-1', poleId: 'SSL078', text: 'ok' }).ok, true);

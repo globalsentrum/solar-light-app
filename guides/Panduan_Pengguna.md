@@ -34,6 +34,9 @@ Ketik tiang. Gambar ikut 3 aktiviti:
 - **📷 Ambil gambar** / **+ Tambah** → **Kamera** atau **Galeri**. Tunggu GPS (maks 15 saat). Gambar disimpan serta-merta.
 - Kerja siap → **✔ Tanda kerja siap** (tarikh siap sebenar diisi automatik). Tersilap → **↩ Batal siap**.
 - **Nota**: perkara penting di tapak. Jangan ubah chainage — admin sahaja.
+- **Tiang Tunggu kelulusan (kawasan widening):** gambar **boleh** diambil untuk semua aktiviti. Butang **Tanda kerja siap** hanya muncul
+  selepas admin menukar kategori kepada Perlu pasang. Status kerja kekal *Tunggu kelulusan* sehingga itu.
+- Ketik **kotak** jenis gambar yang kosong (nama atau ikon) atau butang **📷 Ambil gambar** untuk membuka kamera.
 - 🌙 **Perlu gambar malam**: tiang sudah Siap tetapi belum ada gambar *Ujian lampu (malam)* — ambil pada waktu malam.
 
 **Simbol**: ✅ cukup · ◐ belum cukup · 📷 tiada · 🔁 Ambil semula (ambil gambar baru) · ⏳ belum dihantar.

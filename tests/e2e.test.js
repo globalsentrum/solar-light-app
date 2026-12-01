@@ -342,7 +342,8 @@ test('UI per role: Boss read-only; Team no admin tools (no ticking, no report ch
   assert.equal(await s.page.locator('.pchk').count(), 0, 'Team cannot tick poles for planning');
   await s.page.goto(s.base + '/#/tiang/SSL078');
   await s.page.waitForSelector('.act');
-  assert.equal(await s.page.locator('[data-act=addPhoto]').count(), 0);
+  assert.ok(await s.page.locator('button[data-act=addPhoto]').count() > 0, 'Tunggu kelulusan: photos allowed');
+  assert.equal(await s.page.locator('[data-act=done]').count(), 0, 'Tunggu kelulusan: no Siap');
   assert.equal(await s.page.locator('#noteText').count(), 1);
   await s.page.goto(s.base + '/#/tiang/SSL001');
   await s.page.waitForSelector('.act');

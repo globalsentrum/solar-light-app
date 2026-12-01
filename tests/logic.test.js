@@ -289,7 +289,8 @@ test('permission keys + default roles = exactly the v2 powers', () => {
   assert.equal(L.can(role('Boss'), 'capture_photo'), false);
   assert.equal(L.can(undefined, 'view_dashboard'), false);
   const T = role('Team');
-  assert.notEqual(L.denyReason(T, 'capture_photo', pole({ Category: 'Tunggu kelulusan' })), '');
+  assert.equal(L.denyReason(T, 'capture_photo', pole({ Category: 'Tunggu kelulusan' })), '', 'widening: photos allowed');
+  assert.notEqual(L.denyReason(T, 'mark_done', pole({ Category: 'Tunggu kelulusan' })), '', 'widening: no Siap');
   assert.equal(L.denyReason(T, 'capture_photo', pole({ Category: 'Sudah dipasang' })), '');
   assert.notEqual(L.denyReason(T, 'mark_done', pole({ Category: 'Sudah dipasang' })), '');
   assert.notEqual(L.denyReason(T, 'capture_photo', pole({ Active: 'FALSE' })), '', 'inactive pole');

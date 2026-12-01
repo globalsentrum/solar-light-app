@@ -591,7 +591,7 @@ var SolarLogic = (function () {
   function denyReason(perms, key, pole) {
     if (!can(perms, key)) return 'Anda tiada kebenaran untuk tindakan ini.';
     if (!pole) return '';
-    if (key === 'capture_photo' && pole.Category === CATEGORY.PENDING) return 'Tiang ini masih Tunggu kelulusan — gambar belum boleh diambil.';
+    // Tunggu kelulusan (widening): photos ARE allowed for every activity (work starts before approval); Siap is not
     if (key === 'mark_done' && pole.Category !== CATEGORY.TODO) return 'Status Siap hanya untuk tiang kategori Perlu pasang.';
     if ((key === 'capture_photo' || key === 'mark_done' || key === 'add_note') && !isActive(pole)) return 'Tiang ini tidak aktif.';
     return '';

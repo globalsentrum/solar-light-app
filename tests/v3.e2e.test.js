@@ -597,10 +597,24 @@ test('tapping an EMPTY photo tile (name / icon, not only the button) opens Kamer
   await page.click('.tile:has(button[data-type="B1"]) [data-act=viewPhoto]');
   await page.waitForSelector('#sheet .viewer');
   await page.click('#sheet .viewer [data-act=closeSheet]');
-  // Tunggu kelulusan pole in today's plan: no camera (by design), explanation shown
+  // Tunggu kelulusan (widening) pole in today's plan: camera for EVERY activity, no Siap button; photo reaches the server
   await page.goto(base + '/#/tiang/SSL080');
   await page.waitForSelector('.act');
-  assert.equal(await page.locator('[data-act=addPhoto]').count(), 0);
-  assert.match(await page.textContent('#view'), /Gambar dan status Siap dibuka selepas admin menukar kategori kepada Perlu pasang/);
+  assert.equal(await page.locator('button[data-act=addPhoto]').count(), 8, 'all 8 photo types');
+  assert.equal(await page.locator('[data-act=done]').count(), 0, 'no Siap');
+  assert.match(await page.textContent('#view'), /Gambar boleh diambil untuk semua aktiviti/);
+  for (const typeId of ['A1', 'B1', 'C1']) {
+    const ch = page.waitForEvent('filechooser');
+    await page.click(`.tile:has(button[data-type="${typeId}"]) .tile-name`);
+    await page.click('text=📷 Kamera');
+    await (await ch).setFiles(path.join(FIX, 'camera_noexif.jpg'));
+    await page.waitForFunction(() => { const t = document.querySelector('#toast'); return !t.hidden && t.textContent.includes('Gambar disimpan'); });
+    await page.evaluate(() => { document.querySelector('#toast').hidden = true; });
+  }
+  await page.waitForFunction(() => document.querySelector('#syncBtn').textContent.includes('Semua disimpan'), null, { timeout: 30000 });
+  for (let t = 0; t < 100 && s.sheet('Photos').filter((p) => p.PoleID === 'SSL080').length < 3; t++) await page.waitForTimeout(200);
+  await page.waitForFunction(() => document.querySelector('#syncBtn').textContent.includes('Semua disimpan'), null, { timeout: 30000 });
+  assert.deepEqual(s.sheet('Photos').filter((p) => p.PoleID === 'SSL080').map((p) => p.PhotoTypeID).sort(), ['A1', 'B1', 'C1'], 'accepted by the server');
+  assert.match(await page.textContent('.pole-head'), /Tunggu kelulusan/, 'work status stays Tunggu kelulusan');
   await s.close();
 });

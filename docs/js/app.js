@@ -602,7 +602,7 @@
       tools.push('<button class="btn small danger" data-act="poleDelete" data-id="' + esc(p.PoleID) + '">🗑 Padam tiang</button>');
     }
     var catNote = !L.isActive(p) ? '<div class="info-box warn-box">Tiang ini <b>tidak aktif</b> — tidak dipaparkan dalam senarai dan jumlah.</div>'
-      : p.Category === L.CATEGORY.PENDING ? '<div class="info-box">Tiang ini <b>' + esc(lab('PENDING')) + '</b>. Gambar dan status Siap dibuka selepas admin menukar kategori kepada Perlu pasang.</div>'
+      : p.Category === L.CATEGORY.PENDING ? '<div class="info-box">Tiang ini <b>' + esc(lab('PENDING')) + '</b>. Gambar boleh diambil untuk semua aktiviti. Status Siap dibuka selepas admin menukar kategori kepada Perlu pasang.</div>'
       : p.Category === L.CATEGORY.INSTALLED ? '<div class="info-box">Tiang ini <b>' + esc(lab('INSTALLED')) + '</b>. Gambar tidak diwajibkan (boleh ditambah jika perlu).</div>' : '';
 
     $('view').innerHTML =
